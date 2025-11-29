@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Nest Services</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ===============================
+           GLOBAL STYLES
+        ================================ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===============================
+           GLASS NAVBAR
+        ================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15,23,42,0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #3b82f6;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #60a5fa;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #60a5fa;
+        }
+
+        /* Hamburger menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+        }
+
+        @media (max-width: 992px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 50px;
+                flex-direction: column;
+                background: rgba(15,23,42,0.95);
+                padding: 20px;
+                border-radius: 10px;
+                gap: 20px;
+                width: 220px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-right {
+                gap: 15px;
+            }
+        }
+
+        /* ===============================
+           SERVICES SECTION
+        ================================ */
+        .services {
+            padding: 140px 20px 80px;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .services-title {
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .services-title span {
+            color: #3b82f6;
+        }
+
+        .services-subtitle {
+            color: #94a3b8;
+            font-size: 17px;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-box:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+        }
+
+        .service-box::before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--box-color);
+            opacity: 0.12;
+            transition: 0.3s;
+        }
+
+        .service-box:hover::before {
+            opacity: 0.25;
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .service-box h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .service-box p {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .service-link {
+            color: #3b82f6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .service-link:hover {
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===============================
+         GLASSMORPHISM NAVBAR
+    ================================ -->
+    <nav>
+        <div class="logo">Final <span style="color: #fff;">edge</span></div>
+
+        <ul id="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="#" class="btn">Login</a>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===============================
+         SERVICES SECTION
+    ================================ -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <h2 class="services-title">Our <span>Services</span></h2>
+            <p class="services-subtitle">
+                High-quality, scalable and industry-grade tech solutions for your business growth.
+            </p>
+
+            <div class="services-grid">
+                
+                <div class="service-box" data-color="blue">
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Responsive and SEO-optimized websites using HTML, CSS, JavaScript, React & backend integration.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-box" data-color="purple">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile App Development</h3>
+                    <p>High-performance Android & iOS apps using Flutter, React Native, and modern frameworks.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-box" data-color="green">
+                    <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>IoT & Automation</h3>
+                    <p>Smart IoT systems, embedded programming, home automation & industrial automation solutions.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-box" data-color="orange">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>AI models, ML automation, advanced chatbots, predictive analytics & business intelligence.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-box" data-color="indigo">
+                    <div class="service-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud & DevOps</h3>
+                    <p>Cloud infrastructure setup, CI/CD pipelines, DevOps automation and secure server deployment.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-box" data-color="grey">
+                    <div class="service-icon"><i class="fas fa-code"></i></div>
+                    <h3>Custom Software Development</h3>
+                    <p>Enterprise software, CRM, ERP, workflow automation & custom-built digital solutions.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-box" data-color="yellow">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Startup & Project Mentorship</h3>
+                    <p>Guidance for student projects, startup ideas, innovation strategy & product development.</p>
+                    <a href="#" class="service-link">Learn More →</a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ===============================
+     FOOTER
+=============================== -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section about">
+            <h3>Final edge</h3>
+            <p>
+                We provide cutting-edge technology solutions including Web, Mobile, AI, Cloud, and IoT services to empower businesses and startups.
+            </p>
+        </div>
+
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#">Projects</a></li>
+                <li><a href="#">Team</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section services" style="margin-top: 10px; padding-top: 1px;">
+
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="#">Web Development</a></li>
+                <li><a href="#">Mobile Apps</a></li>
+                <li><a href="#">AI & ML</a></li>
+                <li><a href="#">Cloud & DevOps</a></li>
+                <li><a href="#">Custom Software</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section contact">
+            <h3>Contact Us</h3>
+            <p>Email: info@finaledge.com</p>
+            <p>Phone: +91 98765 43210</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2025 PrimeNest. All rights reserved.
+    </div>
+</footer>
+
+<style>
+    /* ===============================
+       FOOTER STYLES
+    ================================ */
+    footer {
+        background: rgba(0, 5, 15, 0.6);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: #fff;
+        padding: 60px 50px 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .footer-section {
+        flex: 1 1 220px;
+    }
+
+    .footer-section h3 {
+        font-size: 20px;
+        color: #3b82f6;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .footer-section p, .footer-section ul li {
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-section ul li a {
+        color: #cbd5e1;
+        transition: 0.3s;
+    }
+
+    .footer-section ul li a:hover {
+        color: #3b82f6;
+    }
+
+    .socials {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .socials a {
+        color: #cbd5e1;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .socials a:hover {
+        color: #3b82f6;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 40px;
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    @media(max-width: 768px){
+        .footer-container {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-section {
+            margin-bottom: 30px;
+        }
+
+        .socials {
+            justify-content: center;
+        }
+    }
+</style>
+
+
+    <!-- ===============================
+         JAVASCRIPT
+    ================================ -->
+    <script>
+        // ===============================
+        // SERVICES BOX COLORS
+        // ===============================
+        const colors = {
+            blue: "linear-gradient(135deg, #3b82f6, #06b6d4)",
+            purple: "linear-gradient(135deg, #a855f7, #ec4899)",
+            green: "linear-gradient(135deg, #10b981, #14b8a6)",
+            orange: "linear-gradient(135deg, #f97316, #ef4444)",
+            indigo: "linear-gradient(135deg, #6366f1, #3b82f6)",
+            grey: "linear-gradient(135deg, #64748b, #475569)",
+            yellow: "linear-gradient(135deg, #facc15, #fb923c)",
+        };
+
+        document.querySelectorAll(".service-box").forEach(box => {
+            const colorKey = box.getAttribute("data-color");
+            box.style.setProperty("--box-color", colors[colorKey]);
+        });
+
+        // ===============================
+        // MOBILE HAMBURGER MENU
+        // ===============================
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("nav-links");
+
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+        });
+    </script>
+
+</body>
+</html>
